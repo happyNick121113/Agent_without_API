@@ -3643,6 +3643,12 @@ window.renderRichContent = function(node, content, contentIsHtml) {
             QPushButton#SendButton:hover { background:#897bf2; }
             QPushButton#SendButton:pressed { background:#6255ca; }
             QPushButton#SendButton:disabled { color:#6f7685; background:#292e39; }
+            QPushButton#PauseButton {
+                color:#fff; background:#e74c3c; border:0; border-radius:10px;
+                font-size:18px; font-weight:700;
+            }
+            QPushButton#PauseButton:hover { background:#ff6b5b; }
+            QPushButton#PauseButton:pressed { background:#c0392b; }
         """)
         outer.addStretch(1)
         outer.addWidget(composer, 12)
@@ -3699,6 +3705,15 @@ window.renderRichContent = function(node, content, contentIsHtml) {
         self.btn_send.setFixedSize(44, 44)
         self.btn_send.clicked.connect(self._send_agent)
         h.addWidget(self.btn_send, 0, Qt.AlignBottom)
+        
+        # 暂停按钮（圆中方样式，初始隐藏）
+        self.btn_pause = QPushButton("⏸")
+        self.btn_pause.setObjectName("PauseButton")
+        self.btn_pause.setToolTip("暂停当前的 AI 生成或 Agent 执行")
+        self.btn_pause.setFixedSize(44, 44)
+        self.btn_pause.setVisible(False)
+        self.btn_pause.clicked.connect(self._on_pause)
+        h.addWidget(self.btn_pause, 0, Qt.AlignBottom)
         vbar.addWidget(input_row)
 
         controls = QWidget()
@@ -4206,6 +4221,9 @@ window.renderRichContent = function(node, content, contentIsHtml) {
                 QPushButton#SendButton:hover {{ background:{c['accent_hover']}; }}
                 QPushButton#SendButton:pressed {{ background:{c['accent_pressed']}; }}
                 QPushButton#SendButton:disabled {{ color:{c['disabled']}; background:{c['panel2']}; }}
+                QPushButton#PauseButton {{ color:#fff; background:#e74c3c; border:0; border-radius:10px; font-size:18px; font-weight:700; }}
+                QPushButton#PauseButton:hover {{ background:#ff6b5b; }}
+                QPushButton#PauseButton:pressed {{ background:#c0392b; }}
             """)
         if hasattr(self, "attach_label") and self.attach_label is not None:
             self.attach_label.setStyleSheet(f"color:{c['attach_text']};background:{c['attach_bg']};border:1px solid {c['attach_border']};border-radius:8px;padding:5px 9px;font-size:11px;")
@@ -5222,6 +5240,9 @@ window.renderRichContent = function(node, content, contentIsHtml) {
         if hasattr(self, "history_list"):
             self.history_list.setEnabled(not busy)
         self.progress.setVisible(busy)
+        # 切换发送按钮和暂停按钮的显示状态
+        if hasattr(self, 'btn_pause'):
+            self.btn_pause.setVisible(busy)
         if hasattr(self, 'act_pause'):
             self.act_pause.setVisible(busy)
         if busy:
@@ -5264,6 +5285,8 @@ window.renderRichContent = function(node, content, contentIsHtml) {
                 self.result_queue.get_nowait()
         except queue_mod.Empty:
             pass
+        # 5. 恢复 UI 状态：隐藏暂停按钮，显示发送按钮
+        self._set_busy(False)
         self.statusBar().showMessage("⏸ 已暂停")
 
     def _on_error(self, msg):
