@@ -1,0 +1,503 @@
+{
+  "paths": {
+    "user_data_dir": "./chrome_profile",
+    "agent_config_file": "./agent.json",
+    "agent_work_dir": "./Agent_work",
+    "screenshot_dir": "./Agent_work/screenshots",
+    "history_file": "./ai_worker_history.json"
+  },
+  "network": {
+    "deepseek_url": "https://chat.deepseek.com/",
+    "headless": true,
+    "force_deep_think": true,
+    "provider": "doubao",
+    "model": "default",
+    "providers": {
+      "deepseek": {
+        "label": "DeepSeek 网页版",
+        "url": "https://chat.deepseek.com/",
+        "input_selectors": [
+          "textarea[placeholder*='发送消息']",
+          "textarea",
+          "[contenteditable='true']"
+        ],
+        "answer_selectors": [
+          ".ds-markdown"
+        ],
+        "stop_selectors": [
+          "button:has-text('停止生成')",
+          "button:has-text('停止')",
+          "[data-testid='stop-generation']",
+          "[data-testid*='stop']",
+          ".stop-generation-btn",
+          "button[aria-label*='停止生成']",
+          "button[aria-label*='Stop generating']"
+        ],
+        "send_selectors": [
+          "button[aria-label*='发送']",
+          "button[aria-label*='Send']",
+          "button:has(svg[class*='send'])",
+          "div[class*='input'] button:last-child"
+        ],
+        "upload_button_selectors": [
+          "button:has-text('上传')",
+          "button:has-text('附件')",
+          "button:has-text('📎')",
+          "[aria-label*='上传']",
+          "[aria-label*='附件']",
+          "[aria-label*='upload']"
+        ],
+        "model_button_selectors": [
+          "button[aria-haspopup='listbox']",
+          "[role='combobox']",
+          "button:has-text('DeepSeek')",
+          "button:has-text('模型')",
+          "[aria-label*='模型']",
+          "[aria-label*='model']"
+        ],
+        "models": {
+          "flash": {
+            "label": "快速模式（flash）",
+            "deep_think": false,
+            "vision": false,
+            "activation_texts": [
+              "快速模式",
+              "Flash"
+            ]
+          },
+          "pro": {
+            "label": "专家模式（pro）",
+            "deep_think": true,
+            "vision": false,
+            "activation_texts": [
+              "专家模式",
+              "Pro",
+              "深度思考",
+              "DeepThink"
+            ]
+          },
+          "image": {
+            "label": "识图模式（image）",
+            "deep_think": false,
+            "vision": true,
+            "activation_texts": [
+              "识图模式",
+              "Image",
+              "图片理解",
+              "视觉"
+            ],
+            "answer_selectors": [
+              ".ds-markdown",
+              "[data-message-author-role='assistant']",
+              "[data-role='assistant']",
+              "[class*='assistant-message']",
+              "[class*='assistant'] [class*='content']",
+              "[class*='answer']"
+            ]
+          }
+        }
+      },
+      "qwen": {
+        "label": "Qwen Chat",
+        "url": "https://chat.qwen.ai/",
+        "input_selectors": [
+          "textarea",
+          "[contenteditable='true']"
+        ],
+        "answer_selectors": [
+          ".qwen-markdown",
+          "[class*='markdown']",
+          "[data-role='assistant']"
+        ],
+        "stop_selectors": [
+          "button[aria-label*='Stop']",
+          "button:has-text('停止')",
+          "[data-testid*='stop']"
+        ],
+        "send_selectors": [
+          "button[aria-label*='Send']",
+          "button[aria-label*='发送']",
+          "button[type='submit']"
+        ],
+        "upload_button_selectors": [
+          "[aria-label*='upload']",
+          "[aria-label*='上传']",
+          "button:has-text('附件')"
+        ],
+        "models": {
+          "default": {
+            "label": "Qwen 默认模型",
+            "deep_think": false,
+            "vision": true,
+            "activation_texts": []
+          }
+        }
+      },
+      "kimi": {
+        "label": "Kimi",
+        "url": "https://www.kimi.com/",
+        "input_selectors": [
+          "textarea",
+          "[contenteditable='true']"
+        ],
+        "answer_selectors": [
+          ".markdown",
+          "[class*='markdown']",
+          "[data-role='assistant']"
+        ],
+        "stop_selectors": [
+          "button[aria-label*='Stop']",
+          "button:has-text('停止')",
+          "[class*='stop']"
+        ],
+        "send_selectors": [
+          "button[aria-label*='Send']",
+          "button[aria-label*='发送']",
+          "button[type='submit']"
+        ],
+        "upload_button_selectors": [
+          "[aria-label*='upload']",
+          "[aria-label*='上传']",
+          "button:has-text('附件')"
+        ],
+        "models": {
+          "default": {
+            "label": "Kimi 默认模型",
+            "deep_think": false,
+            "vision": true,
+            "activation_texts": []
+          }
+        }
+      },
+      "doubao": {
+        "label": "豆包",
+        "url": "https://www.doubao.com/chat/",
+        "input_selectors": [
+          "textarea",
+          "[contenteditable='true']",
+          "div[class*='input']"
+        ],
+        "answer_selectors": [
+          "[class*='markdown']",
+          "[data-role='assistant']",
+          "[class*='message-content']"
+        ],
+        "stop_selectors": [
+          "button:has-text('停止')",
+          "button[aria-label*='stop']",
+          "[class*='stop']"
+        ],
+        "send_selectors": [
+          "button[aria-label*='发送']",
+          "button[type='submit']",
+          "button:has(svg)"
+        ],
+        "upload_button_selectors": [
+          "[aria-label*='上传']",
+          "[aria-label*='附件']",
+          "button:has-text('📎')"
+        ],
+        "model_button_selectors": [
+          "[role='combobox']",
+          "button:has-text('模型')",
+          "button:has-text('豆包')"
+        ],
+        "models": {
+          "default": {
+            "label": "豆包默认模型",
+            "deep_think": false,
+            "vision": true,
+            "activation_texts": []
+          },
+          "deepthink": {
+            "label": "深度思考模式",
+            "deep_think": true,
+            "vision": false,
+            "activation_texts": [
+              "深度思考",
+              "DeepThink"
+            ]
+          }
+        }
+      },
+      "yiyan": {
+        "label": "文心一言",
+        "url": "https://yiyan.baidu.com/",
+        "input_selectors": [
+          "textarea",
+          "[contenteditable='true']",
+          "div[class*='input']"
+        ],
+        "answer_selectors": [
+          "[class*='markdown']",
+          "[data-role='assistant']",
+          "[class*='answer']",
+          "[class*='content']"
+        ],
+        "stop_selectors": [
+          "button:has-text('停止')",
+          "button[aria-label*='stop']",
+          "[class*='stop']"
+        ],
+        "send_selectors": [
+          "button[aria-label*='发送']",
+          "button[type='submit']",
+          "button:has(svg)"
+        ],
+        "upload_button_selectors": [
+          "[aria-label*='上传']",
+          "[aria-label*='附件']"
+        ],
+        "model_button_selectors": [
+          "[role='combobox']",
+          "button:has-text('模型')",
+          "button:has-text('一言')"
+        ],
+        "models": {
+          "default": {
+            "label": "文心一言默认",
+            "deep_think": false,
+            "vision": true,
+            "activation_texts": []
+          },
+          "turbo": {
+            "label": "Turbo 快速模式",
+            "deep_think": false,
+            "vision": false,
+            "activation_texts": [
+              "Turbo",
+              "快速"
+            ]
+          }
+        }
+      },
+      "chatglm": {
+        "label": "智谱清言",
+        "url": "https://chatglm.cn/",
+        "input_selectors": [
+          "textarea",
+          "[contenteditable='true']",
+          "div[class*='input']"
+        ],
+        "answer_selectors": [
+          "[class*='markdown']",
+          "[data-role='assistant']",
+          "[class*='message']"
+        ],
+        "stop_selectors": [
+          "button:has-text('停止')",
+          "button[aria-label*='stop']",
+          "[class*='stop']"
+        ],
+        "send_selectors": [
+          "button[aria-label*='发送']",
+          "button[type='submit']",
+          "button:has(svg)"
+        ],
+        "upload_button_selectors": [
+          "[aria-label*='上传']",
+          "[aria-label*='附件']"
+        ],
+        "model_button_selectors": [
+          "[role='combobox']",
+          "button:has-text('模型')",
+          "button:has-text('清言')"
+        ],
+        "models": {
+          "default": {
+            "label": "GLM 默认模型",
+            "deep_think": false,
+            "vision": true,
+            "activation_texts": []
+          },
+          "glm4": {
+            "label": "GLM-4",
+            "deep_think": false,
+            "vision": true,
+            "activation_texts": [
+              "GLM-4",
+              "glm4"
+            ]
+          }
+        }
+      },
+      "yuanbao": {
+        "label": "腾讯元宝",
+        "url": "https://yuanbao.tencent.com/chat/",
+        "input_selectors": [
+          "textarea",
+          "[contenteditable='true']",
+          "div[class*='input']"
+        ],
+        "answer_selectors": [
+          "[class*='markdown']",
+          "[data-role='assistant']",
+          "[class*='message']"
+        ],
+        "stop_selectors": [
+          "button:has-text('停止')",
+          "button[aria-label*='stop']",
+          "[class*='stop']"
+        ],
+        "send_selectors": [
+          "button[aria-label*='发送']",
+          "button[type='submit']",
+          "button:has(svg)"
+        ],
+        "upload_button_selectors": [
+          "[aria-label*='上传']",
+          "[aria-label*='附件']"
+        ],
+        "model_button_selectors": [
+          "[role='combobox']",
+          "button:has-text('模型')",
+          "button:has-text('元宝')"
+        ],
+        "models": {
+          "default": {
+            "label": "元宝默认模型",
+            "deep_think": false,
+            "vision": true,
+            "activation_texts": []
+          },
+          "deepseek": {
+            "label": "DeepSeek 模型",
+            "deep_think": false,
+            "vision": false,
+            "activation_texts": [
+              "DeepSeek",
+              "deepseek"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "ui": {
+    "theme": "light",
+    "default_depth": "ultra",
+    "auto_scroll_during_generation": true,
+    "collapse_agent_call_after_finish": true,
+    "collapse_thinking_after_finish": true,
+    "thinking_max_height": 240,
+    "render_raw_html": true,
+    "history_sidebar_visible": true
+  },
+  "timeouts": {
+    "tool_seconds": 60,
+    "agent_request_seconds": 604,
+    "agent_total_seconds": 600,
+    "page_navigation_ms": 60000,
+    "input_visible_ms": 30000,
+    "upload_wait_ms": 3000,
+    "stream_poll_ms": 200,
+    "stream_stable_checks": 7,
+    "final_verify_wait_ms": 550,
+    "final_dom_wait_ms": 300,
+    "screenshot_delay_seconds": 1,
+    "stream_fast_poll_ms": 100
+  },
+  "agent": {
+    "base_prompt": "你是一个 Agent，可使用工具完成任务。",
+    "project_context": "项目：E:\\\\语音助手，代码在 AIs/ 下。",
+    "confirm_task_finish_with_ai": true,
+    "confirm_tool_calls_with_ai": true,
+    "allow_ai_correction": true,
+    "require_user_authorization": true,
+    "auto_code_check": true,
+    "send_check_output_to_ai": true,
+    "allow_ui_screenshot": true,
+    "auto_screenshot_after_ui_code": true,
+    "auto_run_after_check": false,
+    "max_console_chars": 8000,
+    "max_history_chars": 30000,
+    "max_repeat_tool_calls": 2,
+    "max_ai_revisions_per_round": 1,
+    "intent_confidence_threshold": 0.9,
+    "clarify_one_question_at_a_time": true,
+    "incremental_agent_prompts": true,
+    "strict_control_protocol": true,
+    "max_control_checks_per_phase": 1,
+    "todo_for_complex_tasks": true,
+    "mandatory_post_code_review": true,
+    "require_ui_review": true,
+    "require_output_review": true,
+    "depth_modes": {
+      "fast": {
+        "label": "快",
+        "max_rounds": 5,
+        "instruction": "快速判断任务，必要时调用最少工具并直接给出结论。"
+      },
+      "medium": {
+        "label": "中",
+        "max_rounds": 8,
+        "instruction": "先思考再调用工具，完成后检查关键结果。"
+      },
+      "smarter": {
+        "label": "深",
+        "max_rounds": 15,
+        "instruction": "拆解任务、规划顺序、逐步执行验证，再给出答案。"
+      },
+      "ultra": {
+        "label": "极",
+        "max_rounds": 50,
+        "instruction": "全面拆解、动态编排、逐步验证、对抗性复核并自我审查。"
+      }
+    }
+  },
+  "verification": {
+    "commands": {
+      ".py": [
+        [
+          "{python}",
+          "-m",
+          "py_compile",
+          "{file}"
+        ]
+      ],
+      ".js": [
+        [
+          "node",
+          "--check",
+          "{file}"
+        ]
+      ],
+      ".mjs": [
+        [
+          "node",
+          "--check",
+          "{file}"
+        ]
+      ],
+      ".json": [
+        [
+          "{python}",
+          "-m",
+          "json.tool",
+          "{file}"
+        ]
+      ],
+      ".html": [
+        [
+          "{python}",
+          "-c",
+          "from html.parser import HTMLParser; HTMLParser().feed(open(r'{file}',encoding='utf-8').read()); print('HTML parse OK')"
+        ]
+      ]
+    },
+    "run_commands": {
+      ".py": [
+        [
+          "{python}",
+          "{file}"
+        ]
+      ]
+    },
+    "ui_extensions": [
+      ".py",
+      ".html",
+      ".htm",
+      ".js"
+    ]
+  }
+}
